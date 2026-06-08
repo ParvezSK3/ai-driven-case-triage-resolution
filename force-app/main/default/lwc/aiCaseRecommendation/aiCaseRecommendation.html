@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="AI Case Recommendation" icon-name="standard:case">
+        <div class="slds-p-around_medium">
+            <template if:true={recommendation}>
+                <dl class="slds-list_horizontal slds-wrap">
+                    <dt class="slds-item_label slds-truncate">Intent</dt>
+                    <dd class="slds-item_detail slds-truncate">{recommendation.intent}</dd>
+                    <dt class="slds-item_label slds-truncate">Urgency</dt>
+                    <dd class="slds-item_detail slds-truncate">{recommendation.urgency}</dd>
+                    <dt class="slds-item_label slds-truncate">Owner Queue</dt>
+                    <dd class="slds-item_detail slds-truncate">{recommendation.ownerQueue}</dd>
+                    <dt class="slds-item_label slds-truncate">Confidence</dt>
+                    <dd class="slds-item_detail slds-truncate">{recommendation.confidenceScore}%</dd>
+                </dl>
+                <p class="slds-m-top_medium">{recommendation.recommendation}</p>
+                <template if:true={recommendation.humanReviewRequired}>
+                    <div class="slds-m-top_medium slds-text-color_error">
+                        Human review required before customer-facing response.
+                    </div>
+                </template>
+            </template>
+            <template if:true={error}>
+                <div class="slds-text-color_error">
+                    Recommendation unavailable. Confirm record access and Apex permissions.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
